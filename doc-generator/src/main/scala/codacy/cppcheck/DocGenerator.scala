@@ -176,6 +176,103 @@ object DocGenerator {
     "22.10" -> "The value of errno shall only be tested when the last function to be called was an errno-setting-function"
   )
 
+  private val misraDescriptions = Map(
+    "3.1" -> "Flags the character sequences /* and // inside a comment, which can hide code or end the comment early.",
+    "4.1" -> "Flags octal and hexadecimal escape sequences that are not terminated, so they do not run into the characters that follow.",
+    "10.4" -> "Flags binary operators whose operands have different essential type categories, such as signed and unsigned, or integer and floating point.",
+    "11.5" -> "Flags a conversion from a pointer to void into a pointer to an object type, which can hide alignment or type mistakes.",
+    "15.5" -> "Flags functions with more than one point of exit. A single exit point makes control flow easier to follow.",
+    "15.6" -> "Flags if, else, loop and switch bodies that are not wrapped in braces, which makes it easy to add code outside the intended block.",
+    "17.7" -> "Flags calls to non-void functions whose return value is ignored, because errors may go unnoticed.",
+    "20.1" -> "Flags #include directives that come after other code. Includes should appear at the top of the file.",
+    "21.3" -> "Flags use of malloc, calloc, realloc and free. Manual dynamic memory management is a common source of leaks and undefined behaviour.",
+    "21.4" -> "Flags use of the <setjmp.h> header. longjmp skips normal cleanup and makes control flow hard to follow.",
+    "13.6" -> "Flags sizeof operands that contain side effects, such as increments or function calls, because sizeof does not evaluate them.",
+    "7.1" -> "Flags octal constants such as 010, which are easy to confuse with decimal numbers.",
+    "14.3" -> "Flags controlling expressions that are always true or always false, which usually means dead or endless code.",
+    "21.9" -> "Flags use of bsearch and qsort from <stdlib.h>, whose comparison callbacks are a common source of errors.",
+    "19.2" -> "Flags use of union. Unions share memory between members, so reading the wrong member is easy to do by mistake.",
+    "15.1" -> "Flags goto statements, which make control flow hard to follow.",
+    "11.6" -> "Flags casts between void pointers and arithmetic types, which can lose information or hide mistakes.",
+    "18.6" -> "Flags the address of a local object being stored in an object that outlives it, which leaves a dangling pointer.",
+    "22.1" -> "Flags dynamically obtained resources, such as memory or file handles, that are never released.",
+    "18.8" -> "Flags variable-length arrays, whose size is decided at run time and can overflow the stack.",
+    "21.6" -> "Flags use of the stdio input and output routines, which are hard to use safely and are often unnecessary in embedded code.",
+    "2.2" -> "Flags code whose result has no effect, such as expressions or assignments that are never used.",
+    "17.6" -> "Flags the static keyword inside the brackets of an array parameter. It requires a minimum number of elements that callers may not provide.",
+    "13.4" -> "Flags the value of an assignment being used as a condition or operand, which is often a mistyped comparison.",
+    "14.2" -> "Flags for loops whose clauses do not follow a simple structure, such as a loop counter changed inside the body.",
+    "21.7" -> "Flags use of atof, atoi, atol and atoll. They return 0 on error, so invalid input cannot be told apart from a valid zero. Prefer the strto* functions.",
+    "7.3" -> "Flags a lowercase l used as a literal suffix, which looks like the digit 1.",
+    "17.1" -> "Flags use of the <stdarg.h> features, such as variadic functions, which are not type safe.",
+    "5.5" -> "Flags identifiers that have the same name as a macro, since the preprocessor will replace them.",
+    "10.6" -> "Flags assignments of a composite expression to an object with a wider essential type, where an intermediate overflow may go unnoticed.",
+    "13.5" -> "Flags the right operand of && or || that has side effects, since it may not run depending on the left operand.",
+    "22.6" -> "Flags use of a FILE pointer after its stream has been closed.",
+    "2.1" -> "Flags code that can never be executed, such as statements after a return.",
+    "20.13" -> "Flags lines starting with # that are not valid preprocessing directives.",
+    "18.2" -> "Flags subtracting two pointers that do not point into the same array.",
+    "18.3" -> "Flags relational comparisons (<, <=, > and >=) between pointers that do not point into the same object.",
+    "16.4" -> "Flags switch statements without a default label, so unexpected values are not handled.",
+    "20.4" -> "Flags macros that share a name with a C keyword, which leads to unexpected behaviour.",
+    "2.6" -> "Flags labels that are declared but never used.",
+    "16.7" -> "Flags a switch controlling expression of essentially Boolean type, which is rarely meaningful.",
+    "17.5" -> "Flags calls that pass an array with fewer elements than the array parameter declares.",
+    "20.7" -> "Flags macro parameters used without parentheses, which can change the meaning of the expanded expression.",
+    "10.1" -> "Flags operands whose essential type is not appropriate for the operator, such as bitwise operators on floating point values.",
+    "17.8" -> "Flags modification of a function parameter inside the function body. Use a local variable instead.",
+    "8.12" -> "Flags enumerator lists where an implicitly assigned value repeats an earlier one.",
+    "8.14" -> "Flags use of the restrict qualifier, which promises no aliasing and is easy to violate.",
+    "20.5" -> "Flags use of #undef, which makes macro definitions harder to track.",
+    "14.1" -> "Flags loop counters of floating point type, whose rounding can make the number of iterations unexpected.",
+    "21.11" -> "Flags use of <tgmath.h>, whose type-generic macros are hard to use correctly.",
+    "16.5" -> "Flags a default label that is neither the first nor the last label of a switch statement.",
+    "17.2" -> "Flags functions that call themselves, directly or indirectly, since recursion can exhaust the stack.",
+    "12.3" -> "Flags use of the comma operator, which makes evaluation order and intent harder to read.",
+    "20.6" -> "Flags tokens that look like preprocessing directives inside macro arguments, where they are not handled as directives.",
+    "11.3" -> "Flags casts between pointers to different object types, which can break aliasing and alignment rules.",
+    "18.7" -> "Flags flexible array members, whose size is not fixed and can be hard to use correctly.",
+    "16.3" -> "Flags switch clauses that do not end with an unconditional break, which may cause an unintended fall-through.",
+    "18.1" -> "Flags pointer arithmetic whose result may fall outside the array the pointer refers to.",
+    "13.2" -> "Flags expressions whose result depends on the order in which their side effects are evaluated.",
+    "20.14" -> "Flags #else, #elif or #endif directives that are in a different file from the matching #if, which makes conditional code hard to follow.",
+    "16.2" -> "Flags switch labels placed inside a nested compound statement, where they are easy to miss or unreachable.",
+    "1.3" -> "Flags code that depends on undefined or unspecified behaviour, such as signed integer overflow or reading uninitialized memory.",
+    "5.1" -> "Flags external identifiers that are not distinct within the first 31 characters, since linkers may not tell them apart.",
+    "22.4" -> "Flags attempts to write to a stream that was opened as read-only.",
+    "5.4" -> "Flags macro names that are not distinct from each other within the first 63 characters.",
+    "21.5" -> "Flags use of <signal.h>, whose signal handling behaviour is largely implementation defined.",
+    "18.5" -> "Flags declarations with more than two levels of pointer indirection, which are hard to read and maintain.",
+    "12.2" -> "Flags shift amounts that are negative or not smaller than the width in bits of the left operand type.",
+    "20.2" -> "Flags special characters in header file names, such as quotes or comment markers, which have undefined behaviour.",
+    "15.3" -> "Flags goto statements that jump to a label outside the block of the goto or an enclosing block.",
+    "12.4" -> "Flags constant expressions that wrap around in unsigned arithmetic, which may hide a mistake.",
+    "5.2" -> "Flags identifiers declared more than once in the same scope and name space.",
+    "9.5" -> "Flags designated initializers for arrays where the array size is not stated explicitly.",
+    "21.10" -> "Flags use of the time and date functions from <time.h>, whose results depend on the environment.",
+    "11.8" -> "Flags casts that remove const or volatile qualifiers from the type a pointer refers to.",
+    "20.3" -> "Flags #include directives that are not followed by a header name in angle brackets or quotes.",
+    "8.11" -> "Flags external arrays declared without an explicit size.",
+    "8.3" -> "Flags declarations of the same object or function that use different names or type qualifiers.",
+    "15.7" -> "Flags if ... else if chains that have no final else.",
+    "16.6" -> "Flags switch statements with fewer than two clauses, which an if statement expresses more clearly.",
+    "14.4" -> "Flags if and loop conditions that are not Boolean, such as plain pointers or integers.",
+    "22.2" -> "Flags memory being freed that was not allocated by a standard library function.",
+    "13.1" -> "Flags initializer lists that contain side effects.",
+    "2.4" -> "Flags tag declarations, such as struct or enum tags, that are never used.",
+    "10.8" -> "Flags casts of composite expressions to a different essential type category or to a wider essential type.",
+    "11.7" -> "Flags casts between pointers and non-integer arithmetic types, such as floating point.",
+    "13.3" -> "Flags increment or decrement operators combined with other side effects in the same full expression.",
+    "20.10" -> "Flags use of the # and ## preprocessing operators, which are hard to read and debug.",
+    "18.4" -> "Flags the +, -, += and -= operators applied to pointer expressions, which are error prone.",
+    "11.9" -> "Flags integer null pointer constants that are not written as NULL.",
+    "12.1" -> "Flags expressions that mix operators without parentheses, where precedence is easy to misread.",
+    "5.3" -> "Flags identifiers in an inner scope that hide an identifier from an outer scope.",
+    "21.8" -> "Flags use of abort, exit and similar termination functions from <stdlib.h>, which skip normal cleanup.",
+    "15.2" -> "Flags goto statements that jump to a label declared later in the same function.",
+    "11.4" -> "Flags casts between pointers to objects and integer types, which can break alignment and portability.",
+  )
+
 
   private def generatePatterns(rules: Seq[Ruleset]): JsArray = {
     val defaultPatterns = Set(
@@ -472,15 +569,16 @@ object DocGenerator {
   }
 
   private def getMisraDescription(): JsArray = {
-    val misraDescriptions = getMisraRules.map { rule =>
+    val misraDescriptionEntries = getMisraRules.map { rule =>
       Json.obj(
         "patternId" -> misraPatternId(rule),
         "title" -> Json.toJsFieldJsValueWrapper(misraTitles(rule)),
+        "description" -> Json.toJsFieldJsValueWrapper(misraDescriptions(rule)),
         "timeToFix" -> 5
       )
     }
 
-    Json.parse(Json.toJson(misraDescriptions).toString).as[JsArray]
+    Json.parse(Json.toJson(misraDescriptionEntries).toString).as[JsArray]
   }
 
   private def getAddonPatterns(): JsArray = {

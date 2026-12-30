@@ -1751,393 +1751,491 @@
 }, {
   "patternId" : "threadsafety-threadsafety",
   "title" : "Locate for threadsafety issues",
+  "description" : "Finds code that may be unsafe when used from several threads, such as shared data accessed without synchronization.",
   "timeToFix" : 5
 }, {
   "patternId" : "y2038-type-bits-not-64",
   "title" : "_TIME_BITS must be defined equal to 64",
+  "description" : "Checks that _TIME_BITS is defined as 64, so time types are 64-bit and keep working after 2038.",
   "timeToFix" : 5
 }, {
   "patternId" : "y2038-type-bits-undef",
   "title" : "_USE_TIME_BITS64 is defined but _TIME_BITS was not",
+  "description" : "Reports code that defines _USE_TIME_BITS64 without defining _TIME_BITS, which leaves time types 32-bit on some platforms.",
   "timeToFix" : 5
 }, {
   "patternId" : "y2038-unsafe-call",
   "title" : "Using Y2038-unsafe call",
+  "description" : "Reports calls to time functions that use 32-bit time values and will break in 2038. Prefer their 64-bit counterparts.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-3.1",
   "title" : "The character sequences /* and // shall not be used within a comment",
+  "description" : "Flags the character sequences /* and // inside a comment, which can hide code or end the comment early.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-4.1",
   "title" : "Octal and hexadecimal escape sequences shall be terminated",
+  "description" : "Flags octal and hexadecimal escape sequences that are not terminated, so they do not run into the characters that follow.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-10.4",
   "title" : "Both operands of an operator in which the usual arithmetic conversions are performed shall have the same essential type category",
+  "description" : "Flags binary operators whose operands have different essential type categories, such as signed and unsigned, or integer and floating point.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.5",
   "title" : "A conversion should not be performed from pointer to void into pointer to object",
+  "description" : "Flags a conversion from a pointer to void into a pointer to an object type, which can hide alignment or type mistakes.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.5",
   "title" : "A function should have a single point of exit at the end",
+  "description" : "Flags functions with more than one point of exit. A single exit point makes control flow easier to follow.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.6",
   "title" : "The body of an iteration-statement or a selection-statement shall be a compound-statement",
+  "description" : "Flags if, else, loop and switch bodies that are not wrapped in braces, which makes it easy to add code outside the intended block.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.7",
   "title" : "The value returned by a function having non-void return type shall be used",
+  "description" : "Flags calls to non-void functions whose return value is ignored, because errors may go unnoticed.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.1",
   "title" : "#include directives should only be preceded by preprocessor directives or comments",
+  "description" : "Flags #include directives that come after other code. Includes should appear at the top of the file.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.3",
   "title" : "The memory allocation and deallocation functions of <stdlib.h> shall not be used",
+  "description" : "Flags use of malloc, calloc, realloc and free. Manual dynamic memory management is a common source of leaks and undefined behaviour.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.4",
   "title" : "The standard header file <setjmp.h> shall not be used",
+  "description" : "Flags use of the <setjmp.h> header. longjmp skips normal cleanup and makes control flow hard to follow.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.6",
   "title" : "The operand of the sizeof operator shall not contain any expression which has potential side effects",
+  "description" : "Flags sizeof operands that contain side effects, such as increments or function calls, because sizeof does not evaluate them.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-7.1",
   "title" : "Octal constants shall not be used",
+  "description" : "Flags octal constants such as 010, which are easy to confuse with decimal numbers.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-14.3",
   "title" : "Controlling expressions shall not be invariant",
+  "description" : "Flags controlling expressions that are always true or always false, which usually means dead or endless code.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.9",
   "title" : "The library functions bsearch and qsort of <stdlib.h> shall not be used",
+  "description" : "Flags use of bsearch and qsort from <stdlib.h>, whose comparison callbacks are a common source of errors.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-19.2",
   "title" : "The union keyword should not be used",
+  "description" : "Flags use of union. Unions share memory between members, so reading the wrong member is easy to do by mistake.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.1",
   "title" : "The goto statement should not be used",
+  "description" : "Flags goto statements, which make control flow hard to follow.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.6",
   "title" : "A cast shall not be performed between pointer to void and an arithmetic type",
+  "description" : "Flags casts between void pointers and arithmetic types, which can lose information or hide mistakes.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.6",
   "title" : "The address of an object with automatic storage shall not be copied to another object that persists after the first object has ceased to exist",
+  "description" : "Flags the address of a local object being stored in an object that outlives it, which leaves a dangling pointer.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-22.1",
   "title" : "All resources obtained dynamically by means of Standard Library functions shall be explicitly released",
+  "description" : "Flags dynamically obtained resources, such as memory or file handles, that are never released.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.8",
   "title" : "Variable-length array types shall not be used",
+  "description" : "Flags variable-length arrays, whose size is decided at run time and can overflow the stack.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.6",
   "title" : "The Standard Library input/output routines shall not be used",
+  "description" : "Flags use of the stdio input and output routines, which are hard to use safely and are often unnecessary in embedded code.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-2.2",
   "title" : "There shall be no dead code",
+  "description" : "Flags code whose result has no effect, such as expressions or assignments that are never used.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.6",
   "title" : "The declaration of an array parameter shall not contain the static keyword between the [ ]",
+  "description" : "Flags the static keyword inside the brackets of an array parameter. It requires a minimum number of elements that callers may not provide.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.4",
   "title" : "The result of an assignment operator should not be used",
+  "description" : "Flags the value of an assignment being used as a condition or operand, which is often a mistyped comparison.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-14.2",
   "title" : "A for loop shall be well-formed",
+  "description" : "Flags for loops whose clauses do not follow a simple structure, such as a loop counter changed inside the body.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.7",
   "title" : "The Standard Library functions atof, atoi, atol and atoll of <stdlib.h> shall not be used",
+  "description" : "Flags use of atof, atoi, atol and atoll. They return 0 on error, so invalid input cannot be told apart from a valid zero. Prefer the strto* functions.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-7.3",
   "title" : "The lowercase character 'l' shall not be used in a literal suffix",
+  "description" : "Flags a lowercase l used as a literal suffix, which looks like the digit 1.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.1",
   "title" : "The features of <stdarg.h> shall not be used",
+  "description" : "Flags use of the <stdarg.h> features, such as variadic functions, which are not type safe.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-5.5",
   "title" : "Identifiers shall be distinct from macro names",
+  "description" : "Flags identifiers that have the same name as a macro, since the preprocessor will replace them.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-10.6",
   "title" : "The value of a composite expression shall not be assigned to an object with wider essential type",
+  "description" : "Flags assignments of a composite expression to an object with a wider essential type, where an intermediate overflow may go unnoticed.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.5",
   "title" : "The right hand operand of a logical && or '' operator shall not contain persistent side effects",
+  "description" : "Flags the right operand of && or || that has side effects, since it may not run depending on the left operand.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-22.6",
   "title" : "The value of a pointer to a FILE shall not be used after the associated stream has been closed",
+  "description" : "Flags use of a FILE pointer after its stream has been closed.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-2.1",
   "title" : "A project shall not contain unreachable code",
+  "description" : "Flags code that can never be executed, such as statements after a return.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.13",
   "title" : "A line whose first token is # shall be a valid preprocessing directive",
+  "description" : "Flags lines starting with # that are not valid preprocessing directives.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.2",
   "title" : "Subtraction between pointers shall only be applied to pointers that address elements of the same array",
+  "description" : "Flags subtracting two pointers that do not point into the same array.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.3",
   "title" : "The relational operators >, >=, < and <= shall not be applied to objects of pointer type except where they point into the same object",
+  "description" : "Flags relational comparisons (<, <=, > and >=) between pointers that do not point into the same object.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.4",
   "title" : "Every switch statement shall have a default label",
+  "description" : "Flags switch statements without a default label, so unexpected values are not handled.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.4",
   "title" : "A macro shall not be defined with the same name as a keyword",
+  "description" : "Flags macros that share a name with a C keyword, which leads to unexpected behaviour.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-2.6",
   "title" : "A function should not contain unused label declarations",
+  "description" : "Flags labels that are declared but never used.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.7",
   "title" : "A switch-expression shall not have essentially Boolean type",
+  "description" : "Flags a switch controlling expression of essentially Boolean type, which is rarely meaningful.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.5",
   "title" : "The function argument corresponding to a parameter declared to have an array type shall have an appropriate number of elements",
+  "description" : "Flags calls that pass an array with fewer elements than the array parameter declares.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.7",
   "title" : "Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses",
+  "description" : "Flags macro parameters used without parentheses, which can change the meaning of the expanded expression.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-10.1",
   "title" : "Operands shall not be of an inappropriate essential type",
+  "description" : "Flags operands whose essential type is not appropriate for the operator, such as bitwise operators on floating point values.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.8",
   "title" : "A function parameter should not be modified",
+  "description" : "Flags modification of a function parameter inside the function body. Use a local variable instead.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-8.12",
   "title" : "Within an enumerator list, the value of an implicitly-specified enumeration constant shall be unique",
+  "description" : "Flags enumerator lists where an implicitly assigned value repeats an earlier one.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-8.14",
   "title" : "The restrict type qualifier shall not be used",
+  "description" : "Flags use of the restrict qualifier, which promises no aliasing and is easy to violate.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.5",
   "title" : "#undef should not be used",
+  "description" : "Flags use of #undef, which makes macro definitions harder to track.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-14.1",
   "title" : "A loop counter shall not have essentially floating type",
+  "description" : "Flags loop counters of floating point type, whose rounding can make the number of iterations unexpected.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.11",
   "title" : "The standard header file <tgmath.h> shall not be used",
+  "description" : "Flags use of <tgmath.h>, whose type-generic macros are hard to use correctly.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.5",
   "title" : "A default label shall appear as either the first or the last switch label of a switch statement",
+  "description" : "Flags a default label that is neither the first nor the last label of a switch statement.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-17.2",
   "title" : "Functions shall not call themselves, either directly or indirectly",
+  "description" : "Flags functions that call themselves, directly or indirectly, since recursion can exhaust the stack.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-12.3",
   "title" : "The comma operator should not be used",
+  "description" : "Flags use of the comma operator, which makes evaluation order and intent harder to read.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.6",
   "title" : "Tokens that look like a preprocessing directive shall not occur within a macro argument",
+  "description" : "Flags tokens that look like preprocessing directives inside macro arguments, where they are not handled as directives.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.3",
   "title" : "A cast shall not be performed between a pointer to object type and a pointer to a different object type",
+  "description" : "Flags casts between pointers to different object types, which can break aliasing and alignment rules.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.7",
   "title" : "Flexible array members shall not be declared",
+  "description" : "Flags flexible array members, whose size is not fixed and can be hard to use correctly.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.3",
   "title" : "An unconditional break statement shall terminate every switch-clause",
+  "description" : "Flags switch clauses that do not end with an unconditional break, which may cause an unintended fall-through.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.1",
   "title" : "A pointer resulting from arithmetic on a pointer operand shall address an element of the same array as that pointer operand",
+  "description" : "Flags pointer arithmetic whose result may fall outside the array the pointer refers to.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.2",
   "title" : "The value of an expression and its persistent side effects shall be the same under all permitted evaluation orders",
+  "description" : "Flags expressions whose result depends on the order in which their side effects are evaluated.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.14",
   "title" : "All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if, #ifdef or #ifndef",
+  "description" : "Flags #else, #elif or #endif directives that are in a different file from the matching #if, which makes conditional code hard to follow.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.2",
   "title" : "A switch label shall only be used when the most closely-enclosing compound statement is the body of a switch statement",
+  "description" : "Flags switch labels placed inside a nested compound statement, where they are easy to miss or unreachable.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-1.3",
   "title" : "There shall be no occurrence of undefined or critical unspecified behaviour",
+  "description" : "Flags code that depends on undefined or unspecified behaviour, such as signed integer overflow or reading uninitialized memory.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-5.1",
   "title" : "External identifiers shall be distinct",
+  "description" : "Flags external identifiers that are not distinct within the first 31 characters, since linkers may not tell them apart.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-22.4",
   "title" : "There shall be no attempt to write to a stream which has been opened as read-only",
+  "description" : "Flags attempts to write to a stream that was opened as read-only.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-5.4",
   "title" : "Macro identifiers shall be distinct",
+  "description" : "Flags macro names that are not distinct from each other within the first 63 characters.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.5",
   "title" : "The standard header file <signal.h> shall not be used",
+  "description" : "Flags use of <signal.h>, whose signal handling behaviour is largely implementation defined.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.5",
   "title" : "Declarations should contain no more than two levels of pointer nesting",
+  "description" : "Flags declarations with more than two levels of pointer indirection, which are hard to read and maintain.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-12.2",
   "title" : "The right hand operand of a shift operator shall lie in the range zero to one less than the width in bits of the essential type of the left hand operand",
+  "description" : "Flags shift amounts that are negative or not smaller than the width in bits of the left operand type.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.2",
   "title" : "The ', \" or \\ characters and the /* or // character sequences shall not occur in a header file name",
+  "description" : "Flags special characters in header file names, such as quotes or comment markers, which have undefined behaviour.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.3",
   "title" : "Any label referenced by a goto statement shall be declared in the same block, or in any block enclosing the goto statement",
+  "description" : "Flags goto statements that jump to a label outside the block of the goto or an enclosing block.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-12.4",
   "title" : "Evaluation of constant expressions should not lead to unsigned integer wrap-around",
+  "description" : "Flags constant expressions that wrap around in unsigned arithmetic, which may hide a mistake.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-5.2",
   "title" : "Identifiers declared in the same scope and name space shall be distinct",
+  "description" : "Flags identifiers declared more than once in the same scope and name space.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-9.5",
   "title" : "Where designated initializers are used to initialize an array object the size of the array shall be specified explicitly",
+  "description" : "Flags designated initializers for arrays where the array size is not stated explicitly.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.10",
   "title" : "The Standard Library time and date functions shall not be used",
+  "description" : "Flags use of the time and date functions from <time.h>, whose results depend on the environment.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.8",
   "title" : "A cast shall not remove any const or volatile qualification from the type pointed to by a pointer",
+  "description" : "Flags casts that remove const or volatile qualifiers from the type a pointer refers to.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.3",
   "title" : "The #include directive shall be followed by either a <filename> or \"filename\" sequence",
+  "description" : "Flags #include directives that are not followed by a header name in angle brackets or quotes.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-8.11",
   "title" : "When an array with external linkage is declared, its size should be explicitly specified",
+  "description" : "Flags external arrays declared without an explicit size.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-8.3",
   "title" : "All declarations of an object or function shall use the same names and type qualifiers",
+  "description" : "Flags declarations of the same object or function that use different names or type qualifiers.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.7",
   "title" : "All if ... else if constructs shall be terminated with an else statement",
+  "description" : "Flags if ... else if chains that have no final else.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-16.6",
   "title" : "Every switch statement shall have at least two switch-clauses",
+  "description" : "Flags switch statements with fewer than two clauses, which an if statement expresses more clearly.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-14.4",
   "title" : "The controlling expression of an if statement and the controlling expression of an iteration-statement shall have essentially Boolean type",
+  "description" : "Flags if and loop conditions that are not Boolean, such as plain pointers or integers.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-22.2",
   "title" : "A block of memory shall only be freed if it was allocated by means of a Standard Library function",
+  "description" : "Flags memory being freed that was not allocated by a standard library function.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.1",
   "title" : "Initializer lists shall not contain persistent side effects",
+  "description" : "Flags initializer lists that contain side effects.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-2.4",
   "title" : "A project should not contain unused tag declarations",
+  "description" : "Flags tag declarations, such as struct or enum tags, that are never used.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-10.8",
   "title" : "The value of a composite expression shall not be cast to a different essential type category or a wider essential type",
+  "description" : "Flags casts of composite expressions to a different essential type category or to a wider essential type.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.7",
   "title" : "A cast shall not be performed between pointer to object and a non-integer arithmetic type",
+  "description" : "Flags casts between pointers and non-integer arithmetic types, such as floating point.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-13.3",
   "title" : "A full expression containing an increment (++) or decrement (--) operator should have no other potential side effects other than that caused by the increment or decrement operator",
+  "description" : "Flags increment or decrement operators combined with other side effects in the same full expression.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-20.10",
   "title" : "The # and ## preprocessor operators should not be used ",
+  "description" : "Flags use of the # and ## preprocessing operators, which are hard to read and debug.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-18.4",
   "title" : "The +, -, += and -= operators should not be applied to an expression of pointer type",
+  "description" : "Flags the +, -, += and -= operators applied to pointer expressions, which are error prone.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.9",
   "title" : "The macro NULL shall be the only permitted form of integer null pointer constant",
+  "description" : "Flags integer null pointer constants that are not written as NULL.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-12.1",
   "title" : "The precedence of operators within expressions should be made explicit",
+  "description" : "Flags expressions that mix operators without parentheses, where precedence is easy to misread.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-5.3",
   "title" : "An identifier declared in an inner scope shall not hide an identifier declared in an outer scope",
+  "description" : "Flags identifiers in an inner scope that hide an identifier from an outer scope.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-21.8",
   "title" : "The Standard Library termination functions of <stdlib.h> shall not be used",
+  "description" : "Flags use of abort, exit and similar termination functions from <stdlib.h>, which skip normal cleanup.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-15.2",
   "title" : "The goto statement shall jump to a label declared later in the same function",
+  "description" : "Flags goto statements that jump to a label declared later in the same function.",
   "timeToFix" : 5
 }, {
   "patternId" : "misra-c2012-11.4",
   "title" : "A conversion should not be performed between a pointer to object and an integer type",
+  "description" : "Flags casts between pointers to objects and integer types, which can break alignment and portability.",
   "timeToFix" : 5
 } ]
