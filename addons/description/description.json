@@ -2,21 +2,25 @@
 	{
 		"patternId" : "threadsafety-threadsafety",
 		"title" : "Locate for threadsafety issues",
+		"description" : "Finds code that may be unsafe when used from several threads, such as shared data accessed without synchronization.",
 		"timeToFix" : 5
 	},
 	{
 		"patternId" : "y2038-type-bits-not-64",
 		"title" : "_TIME_BITS must be defined equal to 64",
+		"description" : "Checks that _TIME_BITS is defined as 64, so time types are 64-bit and keep working after 2038.",
 		"timeToFix" : 5
 	},
 	{
 		"patternId" : "y2038-type-bits-undef",
 		"title" : "_USE_TIME_BITS64 is defined but _TIME_BITS was not",
+		"description" : "Reports code that defines _USE_TIME_BITS64 without defining _TIME_BITS, which leaves time types 32-bit on some platforms.",
 		"timeToFix" : 5
 	},
 	{
 		"patternId" : "y2038-unsafe-call",
 		"title" : "Using Y2038-unsafe call",
+		"description" : "Reports calls to time functions that use 32-bit time values and will break in 2038. Prefer their 64-bit counterparts.",
 		"timeToFix" : 5
 	}
 ]
